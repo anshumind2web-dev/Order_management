@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SignUp Form</title>
+    <title>OrderFlow | Sign Up</title>
 
     <style>
         * {
@@ -15,190 +14,309 @@
 
         body {
             font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            color: black;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            background: #b4bdcf;
+            color: #1f2937;
+            padding: 30px 20px;
         }
 
         form {
-            background-color: white;
+            background: #ffffff;
             padding: 30px;
             width: 100%;
-            max-width: 400px;
-            border: 1px solid black;
+            max-width: 900px;
+            
+            margin: 80px auto;
             border-radius: 8px;
+            border: 1px solid #ddd;
         }
 
         h4 {
             text-align: center;
-            font-size: 22px;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid black;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #111827;
         }
 
         label {
             display: block;
-            margin-bottom: 7px;
+            margin-top: 14px;
+            margin-bottom: 5px;
             font-weight: bold;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 18px;
-            border: 1px solid black;
-            border-radius: 4px;
-            background-color: white;
-            color: black;
             font-size: 14px;
         }
 
-        input:focus, select:focus {
-            outline: 2px solid black;
-            outline-offset: 2px;
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        input.invalid,
+        select.invalid {
+            border-color: red;
         }
 
         .error {
             color: red;
             font-size: 13px;
             display: block;
-            margin-top: -12px;
-            margin-bottom: 15px;
+            margin-top: 4px;
+        }
+
+        .error:empty {
+            display: none;
+        }
+
+        /* Address fields in one line */
+        .address-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .address-row .field {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .address-row .field label {
+            margin-top: 0;
+        }
+
+        /* Two-column rows for name/phone/email etc. */
+        .two-col {
+            display: flex;
+            gap: 10px;
+        }
+
+        .two-col .field {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .two-col .field label {
+            margin-top: 14px;
         }
 
         button {
             width: 100%;
             padding: 12px;
-            background-color: black;
+            background: #2563eb;
             color: white;
-            border: 1px solid black;
+            border: none;
             border-radius: 4px;
-            cursor: pointer;
             font-size: 16px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            margin-top: 20px;
         }
 
-        button:hover {
-            background-color: white;
-            color: black;
-        }
+       
+        
     </style>
 </head>
 
 <body>
-
+<!-- <pre>
+<?php// print_r($list); ?>
+</pre> -->
     <form action="SignUpForm" method="post" id="myForm" novalidate>
 
         <h4>SignUp Form</h4>
 
-        <!-- First Name -->
-        <label>First Name:</label>
-        <input type="text"
-               id="firstName"
-               name="firstName"
-               placeholder="Enter Your First Name"
-               value="<?= esc($data['firstName'] ?? '') ?>">
+        <!-- First Name + Last Name in one row -->
+        <div class="two-col">
+            <div class="field">
+                <label for="firstName">First Name</label>
+                <input type="text"
+                       id="firstName"
+                       name="firstName"
+                       placeholder="Enter Your First Name"
+                       value="<?= esc($data['firstName'] ?? '') ?>">
+                <span class="error" id="firstNameError">
+                    <?= esc($errors['firstName'] ?? '') ?>
+                </span>
+            </div>
 
-        <span class="error" id="firstNameError">
-            <?= esc($errors['firstName'] ?? '') ?>
-        </span>
+            <div class="field">
+                <label for="lastName">Last Name</label>
+                <input type="text"
+                       id="lastName"
+                       name="lastName"
+                       placeholder="Enter Your Last Name"
+                       value="<?= esc($data['lastName'] ?? '') ?>">
+                <span class="error" id="lastNameError">
+                    <?= esc($errors['lastName'] ?? '') ?>
+                </span>
+            </div>
+        </div>
 
+        <!-- Date Of Birth + Email in one row -->
+        <div class="two-col">
+            <div class="field">
+                <label for="dateOfBirth">Date Of Birth</label>
+                <input type="date"
+                       name="dateOfBirth"
+                       id="dateOfBirth"
+                       max="<?= date('Y-m-d') ?>"
+                       value="<?= esc($data['dateOfBirth'] ?? '') ?>">
+                <span class="error" id="dateOfBirthError">
+                    <?= esc($errors['dateOfBirth'] ?? '') ?>
+                </span>
+            </div>
 
-        <!-- Last Name -->
-        <label>Last Name:</label>
-        <input type="text"
-               id="lastName"
-               name="lastName"
-               placeholder="Enter Your Last Name"
-               value="<?= esc($data['lastName'] ?? '') ?>">
-
-        <span class="error" id="lastNameError">
-            <?= esc($errors['lastName'] ?? '') ?>
-        </span>
-
-
-        <!-- Date Of Birth -->
-        <label>Date Of Birth:</label>
-        <input type="date"
-               name="dateOfBirth"
-               id="dateOfBirth"
-               max="<?= date('Y-m-d') ?>"
-               value="<?= esc($data['dateOfBirth'] ?? '') ?>">
-
-        <span class="error" id="dateOfBirthError">
-            <?= esc($errors['dateOfBirth'] ?? '') ?>
-        </span>
-
-
-        <!-- Email -->
-        <label>Email:</label>
-        <input type="email"
-               name="email"
-               id="email"
-               placeholder="example@gmail.com"
-               value="<?= esc($data['email'] ?? '') ?>">
-
-        <span class="error" id="emailError">
-            <?= esc($errors['email'] ?? '') ?>
-        </span>
-
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email"
+                       name="email"
+                       id="email"
+                       placeholder="example@gmail.com"
+                       value="<?= esc($data['email'] ?? '') ?>">
+                <span class="error" id="emailError">
+                    <?= esc($errors['email'] ?? '') ?>
+                </span>
+            </div>
+        </div>
 
         <!-- Phone Number -->
-        <label>Phone Number:</label>
+        <label for="phoneNumber">Phone Number</label>
         <input type="text"
                name="phoneNumber"
                id="phoneNumber"
                placeholder="Enter your 10 digit number"
                value="<?= esc($data['phoneNumber'] ?? '') ?>">
-
         <span class="error" id="phoneNumberError">
             <?= esc($errors['phoneNumber'] ?? '') ?>
         </span>
 
+        <!-- ================= ADDRESS ROW (all 6 in one line) ================= -->
+        <div class="address-row">
+            <div class="field">
+                <label for="houseNumber">House Number</label>
+                <input type="text"
+                       name="houseNumber"
+                       id="houseNumber"
+                       placeholder="House no."
+                       value="<?= esc($data['houseNumber'] ?? '') ?>">
+                <span class="error" id="houseNumberError">
+                    <?= esc($errors['houseNumber'] ?? '') ?>
+                </span>
+            </div>
 
-        <!-- Password -->
-        <label>Password:</label>
-        <input type="password"
-               name="password"
-               id="password"
-               placeholder="Enter your password">
+            <div class="field">
+                <label for="landmark">Landmark</label>
+                <input type="text"
+                       name="landmark"
+                       id="landmark"
+                       placeholder="(optional)"
+                       value="<?= esc($data['landmark'] ?? '') ?>">
+                <span class="error" id="landmarkError">
+                    <?= esc($errors['landmark'] ?? '') ?>
+                </span>
+            </div>
 
-        <span class="error" id="passwordError">
-            <?= esc($errors['password'] ?? '') ?>
-        </span>
+            <div class="field">
+                <label for="city">City</label>
+                <input type="text"
+                       name="city"
+                       id="city"
+                       placeholder="City"
+                       value="<?= esc($data['city'] ?? '') ?>">
+                <span class="error" id="cityError">
+                    <?= esc($errors['city'] ?? '') ?>
+                </span>
+            </div>
 
+            <div class="field">
+                <label for="State">State</label>
+                <select name="state" id="state_name">
+                <option value="">Select State</option>
+
+                    <?php foreach ($list as $state): ?>
+                    <option value="<?= esc($state['state_name']) ?>">
+                        <?= esc($state['state_name']) ?>
+                    </option>
+                    <?php endforeach; ?>
+
+                </select>
+
+            <span class="error" id="stateError">
+            <?= esc($errors['state'] ?? '') ?>
+            </span>
+            </div>
+
+            <div class="field">
+                <label for="pincode">Pincode</label>
+                <input type="text"
+                       name="pincode"
+                       id="pincode"
+                       placeholder="Pincode"
+                       value="<?= esc($data['pincode'] ?? '') ?>">
+                <span class="error" id="pincodeError">
+                    <?= esc($errors['pincode'] ?? '') ?>
+                </span>
+            </div>
+        </div>
+        <!-- =================================================================== -->
+
+        <!-- Password + Confirm Password in one row -->
+        <div class="two-col">
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password"
+                       name="password"
+                       id="password"
+                       placeholder="Enter your password">
+                <span class="error" id="passwordError">
+                    <?= esc($errors['password'] ?? '') ?>
+                </span>
+            </div>
+
+            <div class="field">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password"
+                       name="confirmPassword"
+                       id="confirmPassword"
+                       placeholder="Enter your password again">
+                <span class="error" id="confirmPasswordError">
+                    <?= esc($errors['confirmPassword'] ?? '') ?>
+                </span>
+            </div>
+        </div>
 
         <!-- User Type -->
-        <label>User Type:</label>
+        <label for="usertype">User Type</label>
         <select name="usertype" id="usertype">
-
             <option value="1"
                 <?= ($data['usertype'] ?? '') == '1' ? 'selected' : '' ?>>
-               Admin
+                Admin
             </option>
-
             <option value="2"
                 <?= ($data['usertype'] ?? '') == '2' ? 'selected' : '' ?>>
                 I want to sell products
             </option>
-
         </select>
-
         <span class="error" id="usertypeError">
             <?= esc($errors['usertype'] ?? '') ?>
         </span>
 
-
-        <!-- Submit Button -->
+        <!-- Submit -->
         <button type="submit">Submit</button>
 
     </form>
 
-<script src="<?= base_url('assets/js/script.js') ?>"></script> 
+    <script src="<?= base_url('assets/js/script.js') ?>"></script>
 
 </body>
 </html>

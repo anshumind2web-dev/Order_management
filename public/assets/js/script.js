@@ -12,7 +12,6 @@ if (form) {
         // Common fields (Signup + Login)
         let email = document.getElementById("email").value.trim();
         let password = document.getElementById("password").value;
-
         let emailError = document.getElementById("emailError");
         let passwordError = document.getElementById("passwordError");
 
@@ -48,13 +47,23 @@ if (form) {
             let lastName = document.getElementById("lastName").value.trim();
             let dateOfBirth = document.getElementById("dateOfBirth").value;
             let phoneNumber = document.getElementById("phoneNumber").value.trim();
+            let houseNUmber=document.getElementById(houseNUmber).value.trim();
+            let city=document.getElementById(city).value.trim();
+            let state=document.getElementById(state).value.trim();
+            let country=document.getElementById(country).value.trim();
+            let pincode=document.getElementById(pincode).value.trim();
             let usertype = document.getElementById("usertype").value;
-
             let firstNameError = document.getElementById("firstNameError");
             let lastNameError = document.getElementById("lastNameError");
             let dateOfBirthError = document.getElementById("dateOfBirthError");
             let phoneNumberError = document.getElementById("phoneNumberError");
             let usertypeError = document.getElementById("usertypeError");
+            let houseNumberError=document.getElementById("houseNumberError");
+            let cityError=document.getElementById("cityError");
+            let stateError=document.getElementById("stateError");
+            let countryError=document.getElementById("countryError");
+            let pincodeError=document.getElementById("pincodeError");
+
 
             // Clear signup errors
             firstNameError.textContent = "";
@@ -119,7 +128,29 @@ if (form) {
                 phoneNumberError.textContent = "Enter exactly 10 digits only";
                 isValid = false;
             }
+            //HouseNumber
+            if(houseNUmber===""){
+                houseNumberError.textContent="House Number is required";
+                isValid=false;
+            }
 
+            //city
+            if(city===""){
+                cityError.textContent="City is required";
+            }   
+            //state
+            if(state===""){
+                stateError.textContent="State is required";
+            }
+            //country
+            if(country===""){
+                countryError.textContent="Country is required";
+            }
+
+            //pincode
+            if(pincode===""){
+                pincodeError.textContent="Pincode is required";
+            }
             // Signup-only password length
             if (password !== "" && password.length < 8) {
                 passwordError.textContent = "Password must contain at least 8 characters";

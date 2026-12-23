@@ -1,7 +1,7 @@
 <?php
 namespace App\Controllers;
 use App\Controllers\BaseController;
-use App\Models\UserDataModel;
+use App\Models\AccountDetailsModel;
 
 class LoginController extends BaseController{
     public function Form(){
@@ -22,7 +22,7 @@ class LoginController extends BaseController{
     //     ];
      $email=$_POST['email'];
      $password=hash('sha256',$_POST['password']);
-    $model= new UserDataModel();
+    $model= new AccountDetailsModel();
     $user=$model->LoginVerify($email,$password);
     // print_r($user);
     // exit;

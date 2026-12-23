@@ -5,13 +5,14 @@ console.log("connected");
 
 if (form) {
 
-    form.addEventListener("submit", function(event) {
+    form.addEventListener("submit", function (event) {
 
         let isValid = true;
 
         // Common fields (Signup + Login)
         let email = document.getElementById("email").value.trim();
         let password = document.getElementById("password").value;
+
         let emailError = document.getElementById("emailError");
         let passwordError = document.getElementById("passwordError");
 
@@ -19,7 +20,7 @@ if (form) {
         emailError.textContent = "";
         passwordError.textContent = "";
 
-        // Email Validation (Common)
+        // Email validation
         let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (email === "") {
@@ -31,7 +32,7 @@ if (form) {
             isValid = false;
         }
 
-        // Password Validation (Common)
+        // Password validation
         if (password === "") {
             passwordError.textContent = "Password is required";
             isValid = false;
@@ -47,31 +48,35 @@ if (form) {
             let lastName = document.getElementById("lastName").value.trim();
             let dateOfBirth = document.getElementById("dateOfBirth").value;
             let phoneNumber = document.getElementById("phoneNumber").value.trim();
-            let houseNUmber=document.getElementById(houseNUmber).value.trim();
-            let city=document.getElementById(city).value.trim();
-            let state=document.getElementById(state).value.trim();
-            let country=document.getElementById(country).value.trim();
-            let pincode=document.getElementById(pincode).value.trim();
+            let houseNumber = document.getElementById("houseNumber").value.trim();
+            let city = document.getElementById("city").value.trim();
+            let state = document.getElementById("state_name").value.trim();
+            let pincode = document.getElementById("pincode").value.trim();
             let usertype = document.getElementById("usertype").value;
+
+            // Error elements
             let firstNameError = document.getElementById("firstNameError");
             let lastNameError = document.getElementById("lastNameError");
             let dateOfBirthError = document.getElementById("dateOfBirthError");
             let phoneNumberError = document.getElementById("phoneNumberError");
+            let houseNumberError = document.getElementById("houseNumberError");
+            let cityError = document.getElementById("cityError");
+            let stateError = document.getElementById("stateError");
+            let pincodeError = document.getElementById("pincodeError");
             let usertypeError = document.getElementById("usertypeError");
-            let houseNumberError=document.getElementById("houseNumberError");
-            let cityError=document.getElementById("cityError");
-            let stateError=document.getElementById("stateError");
-            let countryError=document.getElementById("countryError");
-            let pincodeError=document.getElementById("pincodeError");
-
 
             // Clear signup errors
             firstNameError.textContent = "";
             lastNameError.textContent = "";
             dateOfBirthError.textContent = "";
             phoneNumberError.textContent = "";
+            houseNumberError.textContent = "";
+            cityError.textContent = "";
+            stateError.textContent = "";
+            pincodeError.textContent = "";
             usertypeError.textContent = "";
 
+            // Name validation
             let nameRegex = /^[A-Za-z ]+$/;
 
             // First Name
@@ -128,32 +133,41 @@ if (form) {
                 phoneNumberError.textContent = "Enter exactly 10 digits only";
                 isValid = false;
             }
-            //HouseNumber
-            if(houseNUmber===""){
-                houseNumberError.textContent="House Number is required";
-                isValid=false;
+
+            // House Number
+            if (houseNumber === "") {
+                houseNumberError.textContent = "House Number is required";
+                isValid = false;
             }
 
-            //city
-            if(city===""){
-                cityError.textContent="City is required";
-            }   
-            //state
-            if(state===""){
-                stateError.textContent="State is required";
-            }
-            //country
-            if(country===""){
-                countryError.textContent="Country is required";
+            // City
+            if (city === "") {
+                cityError.textContent = "City is required";
+                isValid = false;
             }
 
-            //pincode
-            if(pincode===""){
-                pincodeError.textContent="Pincode is required";
+            // State
+            if (state === "") {
+                stateError.textContent = "State is required";
+                isValid = false;
             }
+
+            // Pincode
+            let pincodeRegex = /^[0-9]{6}$/;
+
+            if (pincode === "") {
+                pincodeError.textContent = "Pincode is required";
+                isValid = false;
+            }
+            else if (!pincodeRegex.test(pincode)) {
+                pincodeError.textContent = "Enter a valid 6-digit pincode";
+                isValid = false;
+            }
+
             // Signup-only password length
             if (password !== "" && password.length < 8) {
-                passwordError.textContent = "Password must contain at least 8 characters";
+                passwordError.textContent =
+                    "Password must contain at least 8 characters";
                 isValid = false;
             }
 
@@ -162,14 +176,69 @@ if (form) {
                 usertypeError.textContent = "Please select a valid user type";
                 isValid = false;
             }
+
+            // Confirm Password
+            let confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            let confirmPasswordError =
+                document.getElementById("confirmPasswordError");
+
+            confirmPasswordError.textContent = "";
+
+            if (confirmPassword === "") {
+                confirmPasswordError.textContent =
+                    "Confirm password is required";
+                isValid = false;
+            }
+            else if (password !== confirmPassword) {
+                confirmPasswordError.textContent =
+                    "Passwords do not match";
+                isValid = false;
+            }
         }
 
-        // Stop form submission
+        // Prevent submission if validation fails
         if (!isValid) {
             event.preventDefault();
-            console.log("Validation failed");
         }
 
     });
+
+
+    // Confirm Password Live Validation
+    let confirmPasswordField =
+        document.getElementById("confirmPassword");
+
+    let passwordField =
+        document.getElementById("password");
+    
+    if (confirmPasswordField && passwordField) {
+
+        function checkConfirmPassword() {
+
+            let password = passwordField.value;
+            let confirmPassword = confirmPasswordField.value;
+
+            let confirmPasswordError =
+                document.getElementById("confirmPasswordError");
+
+            if (confirmPassword === "") {
+                confirmPasswordError.textContent =
+                    "Confirm password is required";
+            }
+            else if (password !== confirmPassword) {
+                confirmPasswordError.textContent =
+                    "Passwords do not match";
+            }
+            else {
+                confirmPasswordError.textContent = "";
+            }
+        }
+
+        passwordField.addEventListener("keyup", checkConfirmPassword);
+
+        confirmPasswordField.addEventListener("keyup", checkConfirmPassword);
+    }
 
 }

@@ -1,238 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OrderFlow | Order Management System</title>
+
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f7fb;
-            color: #1f2937;
-            line-height: 1.6;
+            font-family: Verdana, sans-serif;
+            background-color: #f5f6fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* ---------- Header ---------- */
+        /* Header */
         header {
-            background: #ffffff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background-color: #1e3a5f;
+            padding: 20px 40px;
         }
-        .navbar {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 16px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+
         .logo {
-            font-size: 22px;
-            font-weight: 700;
-            color: #2563eb;
-            letter-spacing: -0.5px;
-        }
-        .logo span { color: #1f2937; }
-
-        /* ---------- Hero ---------- */
-        .hero {
-            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-            color: #fff;
-            padding: 80px 24px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 42px;
-            margin-bottom: 16px;
-            font-weight: 700;
-        }
-        .hero p {
-            font-size: 18px;
-            max-width: 640px;
-            margin: 0 auto 36px;
-            opacity: 0.92;
-        }
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-block;
-            padding: 14px 34px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.25s ease;
-            cursor: pointer;
-            border: none;
-        }
-        .btn-primary {
-            background: #ffffff;
-            color: #2563eb;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-        }
-        .btn-outline {
-            background: transparent;
-            color: #ffffff;
-            border: 2px solid #ffffff;
-        }
-        .btn-outline:hover {
-            background: #ffffff;
-            color: #2563eb;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
         }
 
-        /* ---------- Features ---------- */
-        .features {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 24px;
-        }
-        .section-title {
+        /* Main Section */
+        .main-section {
             text-align: center;
-            margin-bottom: 48px;
+            padding: 55px 20px;
+            background-color: #e8eef5;
         }
-        .section-title h2 {
+
+        .main-section h1 {
             font-size: 32px;
-            color: #111827;
-            margin-bottom: 12px;
+            color: #1e3a5f;
+            margin-bottom: 15px;
         }
-        .section-title p {
-            color: #6b7280;
-            font-size: 17px;
+
+        .main-section p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 25px;
         }
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .feature-card {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            border: 1px solid #eef2f7;
-        }
-        .feature-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
-        }
-        .feature-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+        .buttons {
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 26px;
-            color: #fff;
-            margin-bottom: 18px;
+            gap: 15px;
         }
-        .feature-card h3 {
-            font-size: 19px;
-            margin-bottom: 10px;
-            color: #111827;
-        }
-        .feature-card p {
-            color: #6b7280;
+
+        .btn {
+            padding: 11px 30px;
+            text-decoration: none;
+            background-color: #1e3a5f;
+            color: white;
+            border-radius: 4px;
             font-size: 15px;
         }
 
-        /* ---------- Footer ---------- */
-        footer {
-            background: #111827;
-            color: #9ca3af;
+        /* Features */
+        .features {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 45px 30px;
+            flex: 1;
+        }
+
+        .features h2 {
+            color: #1e3a5f;
+            font-size: 26px;
+            margin-bottom: 25px;
             text-align: center;
-            padding: 28px 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            line-height: 1.7;
+        }
+
+        .feature-list h3 {
+            color: #1e3a5f;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .feature-list p {
+            color: #555;
             font-size: 14px;
         }
-        footer a { color: #60a5fa; text-decoration: none; }
 
-        /* ---------- Responsive ---------- */
-        @media (max-width: 640px) {
-            .hero h1 { font-size: 30px; }
-            .hero p { font-size: 16px; }
-            .hero { padding: 60px 20px; }
-            .features { padding: 60px 20px; }
-            .btn { width: 100%; text-align: center; }
-            .hero-buttons { flex-direction: column; }
+        /* Footer */
+        footer {
+            background-color: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: auto;
         }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .main-section h1 {
+                font-size: 25px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 150px;
+                text-align: center;
+            }
+
+            .features {
+                padding: 30px 15px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
     <!-- Header -->
     <header>
-        <div class="navbar">
-            <div class="logo">Order<span>Flow</span></div>
-        </div>
+        <div class="logo">OrderFlow</div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Smart Order Management System</h1>
+    <!-- Main Section -->
+    <section class="main-section">
+
+        <h1>Order Management System</h1>
+
         <p>
-            Streamline your entire order lifecycle — from creation to delivery —
-            with powerful tools built for growing businesses.
+            Manage your orders, customers and products easily
+            with our Order Management System.
         </p>
-        <div class="hero-buttons">
-            <a href="<?= 'login' ?>" class="btn btn-primary">Login</a>
-            <a href="<?= 'SignUp' ?>" class="btn btn-outline">Sign Up</a>
+
+        <div class="buttons">
+            <a href="<?= 'login' ?>" class="btn">Login</a>
+            <a href="<?= 'SignUp' ?>" class="btn">Sign Up</a>
         </div>
+
     </section>
 
     <!-- Features Section -->
     <section class="features">
-        <div class="section-title">
-            <h2>Everything You Need to Manage Orders</h2>
-            <p>Packed with all the essential features to run your business efficiently.</p>
-        </div>
 
-        <div class="features-grid">
+        <h2>Features</h2>
 
-            <div class="feature-card">
-                <div class="feature-icon">📦</div>
-                <h3>Order Creation &amp; Tracking</h3>
-                <p>Create, update, and track orders in real time from a single dashboard.</p>
-            </div>
+        <ul class="feature-list">
 
-            <div class="feature-card">
-                <div class="feature-icon">👥</div>
+            <li>
+                <h3>Order Management</h3>
+                <p>
+                    Create new orders and manage existing orders from one place.
+                    Update order information, check the current status and keep
+                    track of orders throughout the process, from creation to delivery.
+                </p>
+            </li>
+
+            <li>
                 <h3>Customer Management</h3>
-                <p>Store customer details, order history, and contact info securely.</p>
-            </div>
+                <p>
+                    Store and manage customer information such as name, email,
+                    phone number and address. View customer details and maintain
+                    their order history for easy access whenever required.
+                </p>
+            </li>
 
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Inventory Control</h3>
-                <p>Monitor stock levels, get low-stock alerts, and manage products easily.</p>
-            </div>
+            <li>
+                <h3>Inventory Management</h3>
+                <p>
+                    Maintain product information and keep track of available stock.
+                    Add new products, update product details and monitor stock
+                    quantities to manage inventory properly.
+                </p>
+            </li>
 
+            <li>
+                <h3>Reports and Order Details</h3>
+                <p>
+                    View order information and check business activities.
+                    Access order records and monitor important details to
+                    understand how the business is performing.
+                </p>
+            </li>
 
-            <div class="feature-card">
-                <div class="feature-icon">📈</div>
-                <h3>Reports &amp; Analytics</h3>
-                <p>Gain insights into sales, revenue, and performance with detailed reports.</p>
-            </div>
+            <li>
+                <h3>User Authentication</h3>
+                <p>
+                    Users can register and log in to the system using their
+                    credentials. Session management and role-based access help
+                    ensure that users can access only the sections allowed
+                    for their account.
+                </p>
+            </li>
 
-            <div class="feature-card">
-                <div class="feature-icon">🔐</div>
-                <h3>Role-Based Access</h3>
-                <p>Secure authentication with role permissions for admins and staff.</p>
-            </div>
-        </div>
+        </ul>
+
     </section>
 
     <!-- Footer -->

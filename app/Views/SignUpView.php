@@ -194,6 +194,8 @@
         <input type="text"
                name="phoneNumber"
                id="phoneNumber"
+               pattern="[0-9]{10}"
+                maxlength="10"
                placeholder="Enter your 10 digit number"
                value="<?= esc($data['phoneNumber'] ?? '') ?>">
         <span class="error" id="phoneNumberError">
@@ -239,7 +241,7 @@
             </div>
 
             <div class="field">
-                <label for="State">State</label>
+                <label for="State_name">State</label>
                 <select name="state" id="state_name">
                 <option value="">Select State</option>
 
@@ -261,6 +263,8 @@
                 <input type="text"
                        name="pincode"
                        id="pincode"
+                    pattern="[1-9][0-9]{5}" maxlength="6"
+ 
                        placeholder="Pincode"
                        value="<?= esc($data['pincode'] ?? '') ?>">
                 <span class="error" id="pincodeError">
@@ -298,12 +302,12 @@
         <!-- User Type -->
         <label for="usertype">User Type</label>
         <select name="usertype" id="usertype">
-            <option value="1"
-                <?= ($data['usertype'] ?? '') == '1' ? 'selected' : '' ?>>
-                Admin
-            </option>
             <option value="2"
                 <?= ($data['usertype'] ?? '') == '2' ? 'selected' : '' ?>>
+                Admin
+            </option>
+            <option value="1"
+                <?= ($data['usertype'] ?? '') == '1' ? 'selected' : '' ?>>
                 I want to sell products
             </option>
         </select>

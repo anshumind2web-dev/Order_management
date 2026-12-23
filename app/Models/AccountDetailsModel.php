@@ -1,8 +1,8 @@
 <?php
 namespace App\Models;
 use CodeIgniter\Model;
-class UserDataModel extends Model{
-    protected $table="user_data";  
+class AccountDetailsModel extends Model{
+    protected $table="account_details";  
     protected $allowedFields=[
     'firstName',
     'lastName',
@@ -10,13 +10,18 @@ class UserDataModel extends Model{
     'User_password',
     'dateOfBirth',
     'userType',
-    'phoneNumber'
+    'phoneNumber',
+    'house_number',
+    'landmark',
+    'city',
+    'state',
+    'pincode'
     ];
 
 
         
     public function DisplayList(){
-        $sql=$this->db->table('user_data')->select()->get()->getResultArray();
+        $sql=$this->db->table('account_details')->select()->get()->getResultArray();
         return $sql;
     }
 
@@ -25,7 +30,7 @@ class UserDataModel extends Model{
         $sql=$this->insert($arr);
     }
     public function LoginVerify($email,$password){
-        $sql=$this->db->table('user_data')->select()->where('email',$email)->get()->getRowArray();
+        $sql=$this->db->table('account_details')->select()->where('email',$email)->get()->getRowArray();
         if(!empty($sql)){
             if($sql['User_password']==$password){
             return $sql;}
@@ -35,7 +40,7 @@ class UserDataModel extends Model{
         }
     }
     public function DashboardData($user_id){
-        $sql=$this->db->table('user_data')->select()->where('id',$user_id)->get()->getRowArray();
+        $sql=$this->db->table('account_details')->select()->where('id',$user_id)->get()->getRowArray();
         return $sql;
         // print_r($sql);
         // exit;

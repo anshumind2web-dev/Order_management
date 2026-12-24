@@ -19,6 +19,28 @@ class AccountDetailsModel extends Model{
     ];
 
 
+
+// SELECT
+//     o.id AS order_id,
+//     ad.firstName,
+//     o.total_price,
+//     count(p.user_id) as product_id,
+//     count(o.id) as orders,
+//     ad.is_deleted as status,
+//     SUM(od.quantity) AS total_quantity
+// FROM orders AS o
+// JOIN account_details AS ad
+//     ON ad.id = o.account_details_id
+// JOIN order_detail AS od
+//     ON o.id = od.order_id
+// join product as p 
+// 	on p.user_id=ad.id
+// GROUP BY
+//     o.id,
+//     ad.firstName,
+//     o.total_price
+// ORDER BY o.total_price DESC
+// LIMIT 5;
         
     public function DisplayList(){
         $sql=$this->db->table('account_details')->select()->get()->getResultArray();

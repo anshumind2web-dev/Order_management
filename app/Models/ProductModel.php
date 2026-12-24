@@ -12,7 +12,7 @@ use CodeIgniter\Model;
         'price',
         'status'
     ];
-    public function countproduct($user_id){
+    public function countproduct(){
         $count=$this->where('is_deleted',0)->countAllResults();
         return $count;
     }

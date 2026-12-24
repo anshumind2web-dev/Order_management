@@ -2,6 +2,7 @@
 namespace App\Controllers;
 use App\Models\AccountDetailsModel;
 use App\Models\ProductModel;
+use App\Models\OrdersModel;
 use App\Controllers\BaseController;
 
 class DashboardController extends BaseController{
@@ -16,16 +17,19 @@ public function Dashboard(){
     $user_id=$session->get('user_id');
     $user_type=$session->get('user_type');
     $is_deleted=$session->get('is_deleted');
-    $model= new AccountDetailsModel();
-    $result=$model->DashboardData($user_id);
+    $accModel= new AccountDetailsModel();
+    $result=$accModel->DashboardData($user_id);
     $productModel= new ProductModel();
-    $count= $productModel->countProduct($user_id);
+    $Allcount= $productModel->countProduct();
+    $orderModel= new OrdersModel();
+    $orderCount= $orderModel->CountOrders();
+   
     // print($count);
     // exit();
     if ($user_type==1){//client
     return view('ClientDashboardView',['data'=>$result,'user_type'=>$user_type,'count'=>$count]);}
     elseif($user_type==2){//admin
-        return view('ClientDashboardView',['data'=>$result,'user_type'=>$user_type,'count'=>$count]);
+        return view('AdminDashboardView',['data'=>$result,'user_type'=>$user_type,'count'=>$Allcount,'orderCount'=>$orderCount]);
     }
 }
 public function logout(){

@@ -7,7 +7,7 @@ use App\Models\StateListModel;
 class SignUpController extends BaseController{
     public Function form(){
         if (session()->has('user_id')) {
-        return redirect()->to('/dashboard');
+        return redirect()->to('/Dashboard');
     }
         $stateModel = new StateListModel();
         $list['states'] = $stateModel->getState();
@@ -87,7 +87,7 @@ class SignUpController extends BaseController{
 //     // Validation successful: update database
     $model= new AccountDetailsModel();
         $model->insertData($data);
-        return redirect('login');
+        return redirect('Login');
 
     }
    

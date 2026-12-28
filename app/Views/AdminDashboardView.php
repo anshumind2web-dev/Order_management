@@ -20,41 +20,7 @@
             min-height: 100vh;
         }
 
-        /* Header */
-        header {
-            width: 100%;
-            padding: 20px 40px;
-            background-color: white;
-            border-bottom: 1px solid #d1d9e2;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h2 {
-            font-size: 22px;
-            color: #1e3a5f;
-        }
-
-        nav {
-            display: flex;
-            gap: 12px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #1e3a5f;
-            background-color: #e8eef5;
-            border: 1px solid #cbd5e1;
-            padding: 10px 16px;
-            font-size: 13px;
-            border-radius: 3px;
-        }
-
-        nav a.active {
-            background-color: #1e3a5f;
-            color: white;
-        }
+       
 
         /* Main Dashboard */
         .container {
@@ -177,25 +143,7 @@
 
 <body>
 
-    <!-- 1. Header and Navigation -->
-    <header>
-
-        <h2>OrderFlow</h2>
-
-        <nav>
-            <a href="<?= site_url('dashboard') ?>" class="active">Dashboard</a>
-
-            <a href="<?= site_url('list_products') ?>">Products</a>
-
-            <a href="<?= site_url('orders') ?>">Orders</a>
-
-            <a href="<?= site_url('settings') ?>">Settings</a>
-
-            <a href="<?= site_url('logout') ?>">Logout</a>
-        </nav>
-
-    </header>
-
+  <?= view('header') ?>
 
     <div class="container">
 
@@ -245,62 +193,57 @@
         <!-- 4. Top 5 Products by Orders -->
         <section class="products-section">
 
-            <h2>Top 5 Products by Orders</h2>
+            <h2>Top 5 Clients</h2>
 
-            <table>
+<table>
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Client Name</th>
+            <th>Total Sales</th>
+            <th>Orders</th>
+            <th>Products</th>
+            <th>Quantity Sold</th>
+            <th>Status</th>
+        </tr>
+    </thead>
 
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Product Name</th>
-                        <th>Client Name </th>
-                        <th>Total Orders</th>
+    <tbody>
+        <?php if (!empty($rank)): ?>
+
+            <?php foreach ($rank as $index => $row): ?>
+
+                <tr>
+                    <td><?= $index + 1 ?></td>
+                    <td><?= esc($row['firstName']) ?></td>
+                    <td><?= esc($row['total_sales']) ?></td>
+                    <td><?= esc($row['total_orders']) ?></td>
+                    <td><?= esc($row['total_products']) ?></td>
+                    <td><?= esc($row['total_quantity']) ?></td>
+                    <td><?php if(($row['status'])==0){
+                        echo 'Active';
+                    }elseif(($row['status'])==1){
+                        echo 'Inactive';
+                    }else{
+                        echo 'Undefined';
+                    } ?></td>
                     </tr>
-                </thead>
 
-                <tbody>
+            <?php endforeach; ?>
 
-                    <?php if (!empty($topProducts)): ?>
+        <?php else: ?>
 
-                        <?php foreach ($topProducts as $index => $product): ?>
+            <tr>
+                <td colspan="6" class="no-data">
+                    No records found.
+                </td>
+            </tr>
 
-                            <tr>
-
-                                <td>
-                                    <?= $index + 1 ?>
-                                </td>
-
-                                <td>
-                                    <?= esc($product['product_name']) ?>
-                                </td>
-                                <td>
-                                    <?= esc($product['client_name']) ?>
-                                </td>
-                                <td>
-                                    <?= esc($product['total_orders']) ?>
-                                </td>
-                                
-
-                            </tr>
-
-                        <?php endforeach; ?>
-
-                    <?php else: ?>
-
-                        <tr>
-                            <td colspan="4" class="no-data">
-                                No product orders found.
-                            </td>
-                        </tr>
-
-                    <?php endif; ?>
-
-                </tbody>
-
-            </table>
-
+        <?php endif; ?>
+    </tbody>
+</table>
         </section>
-
+                  
     </div>
 
 </body>

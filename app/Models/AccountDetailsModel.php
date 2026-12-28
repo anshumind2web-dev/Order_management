@@ -67,5 +67,9 @@ class AccountDetailsModel extends Model{
         // print_r($sql);
         // exit;
     }
+    public function ClientName(){
+        $data=$this->select('id,firstName')->get()->getResultArray();
+        return $data;
+    }
 }
 ?>      

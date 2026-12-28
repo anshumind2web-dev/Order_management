@@ -10,10 +10,18 @@ use CodeIgniter\Model;
         'user_id',
         'file_name',
         'price',
-        'status'
+        'status',
+        'is_deleted'
     ];
     public function countproduct(){
         $count=$this->where('is_deleted',0)->countAllResults();
         return $count;
     }
+    public function ListProduct(){
+        $data=$this->select('name,stock,user_id,price,file_name,status,is_deleted')->orderBy('user_id','ASC')->get()->getResultArray();
+        // print_r($data);
+        // exit();
+        return $data;
+    }
+    
  }

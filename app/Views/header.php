@@ -43,7 +43,7 @@
 </style>
 
 <header>
-    <h2>OrderFlow</h2>
+    <h2>OrderFlow </h2>
 
     <nav>
         <a href="<?= 'Dashboard' ?>">Dashboard</a>

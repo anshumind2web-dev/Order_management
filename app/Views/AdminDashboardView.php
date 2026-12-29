@@ -156,7 +156,7 @@
             </h1>
 
             <p>
-                Welcome to your OrderFlow dashboard.
+                Welcome to your OrderFlow Admin dashboard.
                 Here you can manage your products and orders.
             </p>
 

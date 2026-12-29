@@ -53,38 +53,54 @@
             margin-bottom: 20px;
         }
 
-        .search-box {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccd5df;
-            margin: 8px 0 15px;
-        }
-
         .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            width: 100%;
         }
 
-        label {
+        .filter-item {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .filter-item label {
             display: block;
             font-size: 12px;
             margin-bottom: 7px;
         }
 
-        select {
+        .filter-item input,
+        .filter-item select {
             width: 100%;
+            height: 38px;
             padding: 10px;
             border: 1px solid #ccd5df;
             background: white;
             color: #1e3a5f;
         }
 
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-buttons .btn {
+            margin-top: 0;
+            height: 38px;
+            white-space: nowrap;
+        }
+
         .btn {
+            display: inline-block;
             padding: 10px 20px;
             border: none;
             cursor: pointer;
             margin-top: 18px;
+            text-decoration: none;
+            font-family: Verdana, sans-serif;
+            font-size: 12px;
         }
 
         .search-btn {
@@ -180,15 +196,29 @@
             color: white;
         }
 
-        @media(max-width: 800px) {
+        @media(max-width: 900px) {
             .filter-grid {
-                grid-template-columns: repeat(2, 1fr);
+                flex-wrap: wrap;
+            }
+
+            .filter-item {
+                flex-basis: 40%;
             }
         }
 
         @media(max-width: 500px) {
             .filter-grid {
-                grid-template-columns: 1fr;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-item {
+                width: 100%;
+                flex-basis: 100%;
+            }
+
+            .filter-buttons {
+                width: 100%;
             }
 
             .header {
@@ -202,242 +232,479 @@
                 gap: 15px;
             }
         }
+
+        /* Modal CSS */
+
         .modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
-    justify-content: center;
-    align-items: center;
-}
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            overflow-y: auto;
+        }
 
-.modal:target {
-    display: flex;
-}
+        /* .modal:target,
+        .modal.show {
+            display: flex;
+        } */
 
-.modal-content  {
-    background: white;
-    padding: 25px;
-    width: 400px;
-    border-radius: 5px;
-}
-.modal.show {
-    display: flex;
-}
-.modal-content input, select{
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0 15px;
-}
+        .modal-content {
+            background: white;
+            padding: 25px;
+            width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 5px;
+        }
 
-.close {
-    float: right;
-    text-decoration: none;
-    font-size: 24px;
-}
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+        }
+
+        .close {
+            float: right;
+            text-decoration: none;
+            font-size: 24px;
+        }
     </style>
 </head>
 
 <body>
-<?= view('header')?>
-    <!-- Header -->
-    <div class="header">
-        <div>
-            <h2>Products    </h2>
-            <div class="welcome">Welcome, Admin</div>
-        </div>
 
-        <a href="#addProduct" class="add-btn">+ Add Product</a>
+<?= view('header') ?>
+
+<!-- Header -->
+
+<div class="header">
+    <div>
+        <h2>Products</h2>
+        <div class="welcome">Welcome, Admin</div>
     </div>
-        <div id="addProduct" class="modal <?= !empty($openModal) ? 'show' : '' ?>">
+
+    <a href="#addProduct" class="add-btn">+ Add Product</a>
+</div>
+
+
+<!-- Add Product Modal -->
+
+<div id="addProduct" class="modal " onclick="return OpenModal()">
+
     <div class="modal-content">
 
-        <a href="#" class="close">&times;</a>
+        <a href="<?= base_url('Products') ?>" class="close">&times;</a>
 
         <h2>Add Product</h2>
-   
-        <form action="<?= base_url('Products/Add') ?>" id="addProduct" method="POST">
+
+        <form action="<?= base_url('Products/Add') ?>" method="POST">
 
             <label>Product Name</label>
-             <?php echo $errors['name']??'';?>
-            <input type="text" name="name" >
-           
+            <?= $errors['name'] ?? '' ?>
+
+            <input type="text" name="name"
+                   value="<?= esc($data['name'] ?? '') ?>">
+
             <label>Price</label>
-            <?php echo $errors['price']??'';?>
-            <input type="number" name="price" >
+            <?= $errors['price'] ?? '' ?>
+
+            <input type="number" name="price"
+                   value="<?= esc($data['price'] ?? '') ?>">
 
             <label>Stock</label>
-            <?php echo $errors['stock']??'';?>
-            <input type="number" name="stock" >
+            <?= $errors['stock'] ?? '' ?>
 
-            <label >Client</label>
-            <?php echo $errors['client']??'';?>
+            <input type="number" name="stock"
+                   value="<?= esc($data['stock'] ?? '') ?>">
+
+            <label>Client</label>
+            <?= $errors['client'] ?? '' ?>
+
             <select name="client" id="client">
-        
 
                 <?php foreach ($clientList as $client): ?>
-                <option value="<?= $client['id'] ?>">
-                <?= esc($client['firstName']) ?>
-            </option>
-            <?php endforeach; ?>
-            
-                </select>
 
-            <label >Status</label>
-            <?php echo $errors['status']??'';?>
-            <select name="status" id="status">
-                <option value="1">Available</option>
-                <option value="0">Not Available</option>
+                    <option value="<?= $client['id'] ?>"
+                        <?= (($data['client'] ?? '') == $client['id']) ? 'selected' : '' ?>>
+
+                        <?= esc($client['firstName']) ?>
+
+                    </option>
+
+                <?php endforeach; ?>
+
             </select>
+
+            <label>Product Type</label>
+
+            <select name="category">
+
+                <option value="">All Types</option>
+
+                <?php foreach ($categoryList as $category): ?>
+
+                    <option value="<?= esc($category['category']) ?>"
+                        <?= ($filters['category'] ?? '') == $category['category'] ? 'selected' : '' ?>>
+
+                        <?= esc($category['category']) ?>
+
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
+
+            <label>Status</label>
+            <?= $errors['status'] ?? '' ?>
+
+            <select name="status" id="status">
+
+                <option value="1"
+                    <?= (($data['status'] ?? '1') == '1') ? 'selected' : '' ?>>
+                    Available
+                </option>
+
+                <option value="0"
+                    <?= (($data['status'] ?? '') == '0') ? 'selected' : '' ?>>
+                    Not Available
+                </option>
+
+            </select>
+
             <button type="submit">Submit</button>
+
         </form>
 
     </div>
+
 </div>
-    <!-- Search and Filters -->
+
+
+<!-- Search and Filters -->
+
+<form action="<?= base_url('Products') ?>" method="GET">
+
     <div class="filter-section">
 
-        <label>Search</label>
-
-        <input
-            type="text"
-            class="search-box"
-            placeholder="Name or SKU"
-        >
-
         <div class="filter-grid">
-        
-            <div>
+
+            <!-- Product Name Search -->
+
+            <div class="filter-item">
+
+                <label>Search Product</label>
+
+                <input type="text"
+                       name="search"
+                       placeholder="Enter product name..."
+                       value="<?= esc($filters['search'] ?? '') ?>">
+
+            </div>
+
+
+            <!-- Client Filter -->
+
+            <div class="filter-item">
+
                 <label>Client</label>
-                <select>
-                    <option>All Clients</option>
-                    <option>Rahul Traders</option>
-                    <option>Sharma Electronics</option>
-                    <option>Singh Gadgets</option>
-                    <option>Gupta Home Store</option>
-                    <option>Mehta Furniture</option>
+
+                <select name="client">
+
+                    <option value="">All Clients</option>
+
+                    <?php foreach ($clientList as $client): ?>
+
+                        <option value="<?= $client['id'] ?>"
+                            <?= ($filters['client'] ?? '') == $client['id'] ? 'selected' : '' ?>>
+
+                            <?= esc($client['firstName']) ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
                 </select>
+
             </div>
 
-            <div>
+
+            <!-- Category Filter -->
+
+            <div class="filter-item">
+
                 <label>Product Type</label>
-                <select>
-                    <option>All Types</option>
-                    <option>Electronics</option>
-                    <option>Accessories</option>
-                    <option>Furniture</option>
+
+                <select name="category">
+
+                    <option value="">All Types</option>
+
+                    <?php foreach ($categoryList as $category): ?>
+
+                        <option value="<?= esc($category['category']) ?>"
+                            <?= ($filters['category'] ?? '') == $category['category'] ? 'selected' : '' ?>>
+
+                            <?= esc($category['category']) ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
                 </select>
+
             </div>
 
-            <div>
+
+            <!-- Status Filter -->
+
+            <div class="filter-item">
+
                 <label>Status</label>
-                <select>
-                    <option>All</option>
-                    <option>Active</option>
-                    <option>Inactive</option>
-                    <option>Out of Stock</option>
+
+                <select name="status">
+
+                    <option value="">All</option>
+
+                    <option value="1"
+                        <?= ($filters['status'] ?? '') === '1' ? 'selected' : '' ?>>
+                        Active
+                    </option>
+
+                    <option value="0"
+                        <?= ($filters['status'] ?? '') === '0' ? 'selected' : '' ?>>
+                        Inactive
+                    </option>
+
                 </select>
+
             </div>
 
-            <div>
-                <label>Has Order</label>
-                <select>
-                    <option>All</option>
-                    <option>Yes</option>
-                    <option>No</option>
-                </select>
+
+            <!-- Buttons -->
+
+            <div class="filter-buttons">
+
+                <button type="submit" class="btn search-btn">
+                    Search
+                </button>
+
+                <a href="<?= base_url('Products') ?>" class="btn reset-btn">
+                    Reset
+                </a>
+
             </div>
 
         </div>
 
-        <button class="btn search-btn">Search</button>
-        <button class="btn reset-btn">Reset</button>
-
     </div>
 
-    <!-- Product Table -->
-    <div class="table-section">
+</form>
 
-        <div class="table-wrapper">
-            <table>
 
-                <thead>
-                    <tr>
-                        <th>IMAGE</th>
-                        <th>PRODUCT NAME</th>
-                        <th>CLIENT</th>
-                        <th>STOCK QTY</th>
-                        <th>PRICE</th>
-                        <th>STATUS</th>
-                        <th>ACTION</th>
-                    </tr>
-                </thead>
+<!-- Product Table -->
 
-                <tbody>
+<div class="table-section">
 
-                    <?php
-                    // print_r($products);
-                    // exit;
-                    ?>
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>IMAGE</th>
+                    <th>PRODUCT NAME</th>
+                    <th>CLIENT</th>
+                    <th>STOCK QTY</th>
+                    <th>PRICE</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <?php if (!empty($products)): ?>
 
                     <?php foreach ($products as $product): ?>
 
                         <tr>
+
                             <td>
                                 <div style="font-weight:bold; text-align:center;">
                                     <?= esc($product['file_name']) ?>
                                 </div>
                             </td>
 
-                            <td><?= esc($product['name']) ?></td>
+                            <td>
+                                <?= esc($product['name']) ?>
+                            </td>
 
-                            <td><?= esc($product['user_id']) ?></td>
+                            <td>
+                                <?= esc($product['user_id']) ?>
+                            </td>
+
                             <td>
                                 <?= ($product['stock'] == 0) ? 'Out Of Stock' : $product['stock'] ?>
                             </td>
+
                             <td>
                                 <?= number_format($product['price'], 2) ?>
                             </td>
 
                             <td style="color: <?= ($product['status'] == 1) ? 'green' : 'red' ?>;">
+
                                 <?= ($product['status'] == 1) ? 'Active' : 'Inactive' ?>
+
                             </td>
+
                             <td class="action">
-                                <a href="#" class="edit">Edit</a>
-                                <a href="#" class="delete">Delete</a>
+
+                                <a href="#editProduct<?= $product['id'] ?>" class="edit">
+                                    Edit
+                                </a>
+
+                                <a href="<?= base_url('Products/Delete?id=' . $product['id']) ?>"
+                                   class="delete">
+                                    Delete
+                                </a>
+
                             </td>
+
                         </tr>
 
                     <?php endforeach; ?>
 
-                </tbody>
+                <?php else: ?>
 
-            </table>
-        </div>
+                    <tr>
+                        <td colspan="7" style="text-align:center;">
+                            No products found.
+                        </td>
+                    </tr>
 
-        <!-- Pagination
-        <div class="pagination">
+                <?php endif; ?>
 
-            <div>
-                Showing 1-15 of 186 products
-            </div>
+            </tbody>
 
-            <div class="pages">
-                <a href="#">«</a>
-                <a href="#" class="selected">1</a>
-                <a href="#">2</a>
-                <a href="#">3</a>
-                <a href="#">...</a>
-                <a href="#">13</a>
-                <a href="#">»</a>
-            </div> -->
-
-        </div>
+        </table>
 
     </div>
 
+</div>
+
+
+<!-- Edit Product Modals -->
+
+<?php if (!empty($products)): ?>
+
+    <?php foreach ($products as $product): ?>
+
+        <div id="editProduct<?= $product['id'] ?>" class="modal">
+
+            <div class="modal-content">
+
+                <a href="<?= base_url('Products') ?>" class="close">
+                    &times;
+                </a>
+
+                <h2>Edit Product</h2>
+
+                <form action="<?= base_url('Products/Update') ?>" method="POST">
+
+                    <input type="hidden" name="id"
+                           value="<?= $product['id'] ?>">
+
+                    <label>Product Name</label>
+
+                    <input type="text" name="name"
+                           value="<?= esc($product['name']) ?>" required>
+
+
+                    <label>Price</label>
+
+                    <input type="number" name="price"
+                           value="<?= esc($product['price']) ?>" required>
+
+
+                    <label>Stock</label>
+
+                    <input type="number" name="stock"
+                           value="<?= esc($product['stock']) ?>" required>
+
+
+                    <label>Client</label>
+
+                    <select name="client">
+
+                        <?php foreach ($clientList as $client): ?>
+
+                            <option value="<?= $client['id'] ?>"
+                                <?= ($product['user_id'] == $client['id']) ? 'selected' : '' ?>>
+
+                                <?= esc($client['firstName']) ?>
+
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
+
+
+                    <label>Product Type</label>
+
+                    <select name="category">
+
+                        <?php foreach ($categoryList as $category): ?>
+
+                            <option value="<?= esc($category['category']) ?>"
+                                <?= ($product['category'] == $category['category']) ? 'selected' : '' ?>>
+
+                                <?= esc($category['category']) ?>
+
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
+
+
+                    <label>Status</label>
+
+                    <select name="status">
+
+                        <option value="1"
+                            <?= ($product['status'] == 1) ? 'selected' : '' ?>>
+                            Available
+                        </option>
+
+                        <option value="0"
+                            <?= ($product['status'] == 0) ? 'selected' : '' ?>>
+                            Not Available
+                        </option>
+
+                    </select>
+
+
+                    <button type="submit">Update Product</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    <?php endforeach; ?>
+
+<?php endif; ?>
+
+<script src="<?= base_url('assets/js/script.js') ?>"></script>
 </body>
 </html>

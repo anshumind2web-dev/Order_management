@@ -11,6 +11,7 @@ class LoginController extends BaseController{
         return view('LoginView');
     }
 
+
     public function Login(){
     // $rules = [
     //     'firstName'   => 'required|max_length[128]',

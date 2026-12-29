@@ -242,3 +242,11 @@ if (form) {
     }
 
 }
+
+function OpenModal() {
+    let modal = document.getElementById("addProduct");
+    if (modal) {
+        modal.classList.remove("show");
+    }
+}
+

@@ -7,13 +7,22 @@ use App\Models\AccountDetailsModel;
 
 class ProductController extends BaseController{
     public function show(){
+        $filters = [
+        'search'    => $this->request->getGet('search') ?? '',
+        'client'    => $this->request->getGet('client') ?? '',
+        'category'  => $this->request->getGet('category') ?? '',
+        'status'    => $this->request->getGet('status') ?? ''
+    ];
         $accountDetailObj= new AccountDetailsModel();
         $data=$accountDetailObj->ClientName();
         // print_r($data);
         // exit();
         $productObj=new productModel;
-        $list= $productObj->ListProduct();
-        return view('ProductListView',['products'=>$list,'clientList'=>$data, 'openModel'=>false]);
+        $categoryList= $productObj->getCategories();
+        // print_r($categoryList);
+        // exit;
+        $list= $productObj->ListProduct($filters);
+        return view('ProductListView',['products'=>$list,'clientList'=>$data, 'openModel'=>false,'categoryList'=>$categoryList,'filters'=> $filters]);
     }
     
     
@@ -32,25 +41,54 @@ class ProductController extends BaseController{
 
     if (!$this->validate($rules)) {
 
-        return view('ProductListView', [
-            'data'       => $this->request->getPost(),
-            'errors'     => $this->validator->getErrors(),
-            'products'   => $productObj->ListProduct(),
-            'clientList' => $accountDetailObj->ClientName(),
-            'openModal'  => true
-        ]);
-    }
+    $filters = [
+        'search'   => '',
+        'client'   => '',
+        'category' => '',
+        'status'   => ''
+    ];
+
+    return view('ProductListView', [
+        'data'       => $this->request->getPost(),
+        'errors'     => $this->validator->getErrors(),
+        'products'   => $productObj->ListProduct($filters),
+        'clientList' => $accountDetailObj->ClientName(),
+        'categoryList' => $productObj->getCategories(),
+        'filters'    => $filters,
+        'openModal'  => true
+    ]);
+}
 
     $data = [
         'name'    => $this->request->getPost('name'),
         'price'   => $this->request->getPost('price'),
         'stock'   => $this->request->getPost('stock'),
         'user_id' => $this->request->getPost('client'),
-        'status'  => $this->request->getPost('status')
+        'status'  => $this->request->getPost('status'),
+        'category' => $this->request->getPost('category')
     ];
-
+   
     $productObj->insert($data);
 
     return redirect()->to(base_url('Products'));
+}
+public function Delete($id)
+{
+    
+    $productObj = new ProductModel();
+    $productObj->productDelete($id);
+
+    return redirect()->to(base_url('Products'));
+}
+
+public function Edit($id)
+{
+    $productObj = new ProductModel();
+
+    $product = $productObj->ListProduct(['id' => $id]);
+
+    // print_r($product);
+    // exit;
+    return $product;
 }
 }

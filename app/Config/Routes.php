@@ -15,3 +15,5 @@ $routes->get('Logout','DashboardController::logout');
 $routes->get('ListStores','ListStoresControllers::show');
 $routes->get('Products','ProductController::show');
 $routes->post('Products/Add','ProductController::Add');
+$routes->get('Products/Delete/(:num)','ProductController::Delete/$1'); 
+$routes->get('Products/Edit/(:num)','ProductController::Edit/$1'); 

@@ -3,7 +3,7 @@ namespace App\Models;
 use CodeIgniter\Model;
 
 class OrdersModel extends Model{
-     protected $table='orders AS o' ;
+     protected $table='orders' ;
      protected $allowedField=[
         'account_details_id',
         'status',
@@ -25,6 +25,7 @@ class OrdersModel extends Model{
         SUM(od.quantity) AS total_quantity,
         SUM(DISTINCT o.total_price) AS total_sales
     ')
+    ->from('orders as o')
     ->join('account_details AS ad', 'ad.id = o.account_details_id')
     ->join('order_detail AS od', 'o.id = od.order_id')
     ->join('product AS p', 'p.user_id = ad.id')
@@ -39,4 +40,143 @@ class OrdersModel extends Model{
     // exit;
 
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

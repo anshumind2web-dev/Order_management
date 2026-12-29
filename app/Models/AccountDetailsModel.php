@@ -43,7 +43,7 @@ class AccountDetailsModel extends Model{
 // LIMIT 5;
         
     public function DisplayList(){
-        $sql=$this->db->table('account_details')->select()->get()->getResultArray();
+        $sql=$this->select()->get()->getResultArray();
         return $sql;
     }
 
@@ -52,7 +52,7 @@ class AccountDetailsModel extends Model{
         $sql=$this->insert($arr);
     }
     public function LoginVerify($email,$password){
-        $sql=$this->db->table('account_details')->select()->where('email',$email)->get()->getRowArray();
+        $sql=$this->select()->where('email',$email)->get()->getRowArray();
         if(!empty($sql)){
             if($sql['User_password']==$password){
             return $sql;}
@@ -62,13 +62,15 @@ class AccountDetailsModel extends Model{
         }
     }
     public function DashboardData($user_id){
-        $sql=$this->db->table('account_details')->select()->where('id',$user_id)->get()->getRowArray();
+        $sql=$this->select()->where('id',$user_id)->get()->getRowArray();
         return $sql;
         // print_r($sql);
         // exit;
     }
     public function ClientName(){
-        $data=$this->select('id,firstName')->get()->getResultArray();
+        $data=$this->get()->getResultArray();
+        // print_r($data);
+        // exit;
         return $data;
     }
 }

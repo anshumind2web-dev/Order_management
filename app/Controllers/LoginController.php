@@ -6,7 +6,7 @@ use App\Models\AccountDetailsModel;
 class LoginController extends BaseController{
     public function Form(){
         if (session()->has('user_id')) {
-        return redirect()->to('/dashboard');
+        return redirect()->to('/Dashboard');
     }
         return view('LoginView');
     }
@@ -36,7 +36,7 @@ class LoginController extends BaseController{
          
         ]);
         //   print_r(session()->get());
-        return redirect('dashboard');
+        return redirect('Dashboard');
     }else 
     return view('LoginView',['errors'=>'Invalid Credentials']);
     }

@@ -159,7 +159,7 @@
         </p>
 
         <div class="buttons">
-            <a href="<?= 'login' ?>" class="btn">Login</a>
+            <a href="<?= 'Login' ?>" class="btn">Login</a>
             <a href="<?= 'SignUp' ?>" class="btn">Sign Up</a>
         </div>
 

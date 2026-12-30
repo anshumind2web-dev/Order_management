@@ -243,10 +243,27 @@ if (form) {
 
 }
 
-function OpenModal() {
-    let modal = document.getElementById("addProduct");
+// Open Modal
+
+function openModal(modalId) {
+
+    let modal = document.getElementById(modalId);
+
     if (modal) {
-        modal.classList.remove("show");
+        modal.style.display = "flex";
     }
+
 }
 
+
+// Close Modal
+
+function closeModal(modalId) {
+
+    let modal = document.getElementById(modalId);
+
+    if (modal) {
+        modal.style.display = "none";
+    }
+
+}

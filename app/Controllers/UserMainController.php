@@ -4,9 +4,9 @@ use App\Controllers\BaseController;
 use App\Models\UserDataModel;
 
 class UserMainController extends BaseController{
-  public function UserList(){
+  public function userList(){
     $model=new UserDataModel();
-    $result= $model->DisplayList();
+    $result= $model->displayList();
     return view('listView',['data'=>$result]);
   }
 }

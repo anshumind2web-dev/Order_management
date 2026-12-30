@@ -4,16 +4,16 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 
-$routes->get('Userdata', 'UserMainController::UserList');
-$routes->get('SignUp','SignUpController::form');
-$routes->post('SignUpForm','SignUpController::Submit');
-$routes->get('/','HomePageController::Page');
-$routes->get('Login','LoginController::Form');
-$routes->post('LoginSubmit','LoginController::Login');
-$routes->get('Dashboard','DashboardController::Dashboard');
+$routes->get('userdata', 'UserMainController::userList');
+$routes->get('signUp','SignUpController::form');
+$routes->post('SignUpForm','SignUpController::submit');
+$routes->get('/','HomePageController::page');
+$routes->get('Login','LoginController::form');
+$routes->post('LoginSubmit','LoginController::login');
+$routes->get('dashboard','DashboardController::dashboard');
 $routes->get('Logout','DashboardController::logout');
 $routes->get('ListStores','ListStoresControllers::show');
 $routes->get('Products','ProductController::show');
-$routes->post('Products/Add','ProductController::Add');
-$routes->get('Products/Delete/(:num)','ProductController::Delete/$1'); 
-$routes->get('Products/Edit/(:num)','ProductController::Edit/$1'); 
+$routes->post('Products/Add','ProductController::add');
+$routes->get('Products/Delete/(:num)','ProductController::delete/$1'); 
+$routes->get('Products/Edit/(:num)','ProductController::edit/$1'); 

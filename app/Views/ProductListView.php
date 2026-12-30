@@ -5,277 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Products</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Verdana, sans-serif;
-            background: #f5f6fa;
-            color: #1e3a5f;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            padding: 18px 22px;
-            border: 1px solid #d1d9e2;
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            margin: 0;
-        }
-
-        .add-btn {
-            background: #1e3a5f;
-            color: white;
-            padding: 10px 15px;
-            text-decoration: none;
-        }
-
-        .welcome {
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .filter-section,
-        .table-section {
-            background: white;
-            padding: 20px;
-            border: 1px solid #d1d9e2;
-            margin-bottom: 20px;
-        }
-
-        .filter-grid {
-            display: flex;
-            align-items: flex-end;
-            gap: 12px;
-            width: 100%;
-        }
-
-        .filter-item {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .filter-item label {
-            display: block;
-            font-size: 12px;
-            margin-bottom: 7px;
-        }
-
-        .filter-item input,
-        .filter-item select {
-            width: 100%;
-            height: 38px;
-            padding: 10px;
-            border: 1px solid #ccd5df;
-            background: white;
-            color: #1e3a5f;
-        }
-
-        .filter-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .filter-buttons .btn {
-            margin-top: 0;
-            height: 38px;
-            white-space: nowrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border: none;
-            cursor: pointer;
-            margin-top: 18px;
-            text-decoration: none;
-            font-family: Verdana, sans-serif;
-            font-size: 12px;
-        }
-
-        .search-btn {
-            background: #1e3a5f;
-            color: white;
-        }
-
-        .reset-btn {
-            background: #e8eef5;
-            color: #1e3a5f;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 850px;
-        }
-
-        th, td {
-            padding: 13px 10px;
-            border-bottom: 1px solid #e1e6ed;
-            text-align: left;
-            font-size: 12px;
-        }
-
-        th {
-            background: #e8eef5;
-        }
-
-        .product-img {
-            width: 38px;
-            height: 38px;
-            object-fit: cover;
-            border: 1px solid #d1d9e2;
-        }
-
-        .status {
-            padding: 5px 8px;
-            font-size: 11px;
-        }
-
-        .active {
-            background: #e2f3e8;
-            color: #267343;
-        }
-
-        .inactive {
-            background: #fce8e8;
-            color: #a52a2a;
-        }
-
-        .out-stock {
-            background: #fff1d6;
-            color: #946000;
-        }
-
-        .action a {
-            text-decoration: none;
-            margin-right: 8px;
-        }
-
-        .edit {
-            color: #1e3a5f;
-        }
-
-        .delete {
-            color: #b42318;
-        }
-
-        .pagination {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 20px;
-            font-size: 12px;
-        }
-
-        .pages a {
-            display: inline-block;
-            padding: 8px 11px;
-            text-decoration: none;
-            color: #1e3a5f;
-            border: 1px solid #d1d9e2;
-            margin-left: 4px;
-        }
-
-        .pages .selected {
-            background: #1e3a5f;
-            color: white;
-        }
-
-        @media(max-width: 900px) {
-            .filter-grid {
-                flex-wrap: wrap;
-            }
-
-            .filter-item {
-                flex-basis: 40%;
-            }
-        }
-
-        @media(max-width: 500px) {
-            .filter-grid {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .filter-item {
-                width: 100%;
-                flex-basis: 100%;
-            }
-
-            .filter-buttons {
-                width: 100%;
-            }
-
-            .header {
-                align-items: flex-start;
-                gap: 12px;
-                flex-direction: column;
-            }
-
-            .pagination {
-                flex-direction: column;
-                gap: 15px;
-            }
-        }
-
-        /* Modal CSS */
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            overflow-y: auto;
-        }
-
-        /* .modal:target,
-        .modal.show {
-            display: flex;
-        } */
-
-        .modal-content {
-            background: white;
-            padding: 25px;
-            width: 400px;
-            max-height: 90vh;
-            overflow-y: auto;
-            border-radius: 5px;
-        }
-
-        .modal-content input,
-        .modal-content select {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0 15px;
-        }
-
-        .close {
-            float: right;
-            text-decoration: none;
-            font-size: 24px;
-        }
-    </style>
+    <link rel="stylesheet" href=<?=base_url('/assets/css/style.css')?>>
+  
 </head>
 
 <body>
@@ -290,17 +21,23 @@
         <div class="welcome">Welcome, Admin</div>
     </div>
 
-    <a href="#addProduct" class="add-btn">+ Add Product</a>
+    <button type="button"
+        class="add-btn"
+        onclick="openModal('addProduct')">
+    + Add Product
+</button>
 </div>
 
 
 <!-- Add Product Modal -->
 
-<div id="addProduct" class="modal " onclick="return OpenModal()">
+<div id="addProduct" class="modal">
 
     <div class="modal-content">
 
-        <a href="<?= base_url('Products') ?>" class="close">&times;</a>
+        <a href="javascript:void(0)" class="close" onclick="closeModal('addProduct')">
+            &times;
+        </a>
 
         <h2>Add Product</h2>
 
@@ -395,8 +132,6 @@
 
         <div class="filter-grid">
 
-            <!-- Product Name Search -->
-
             <div class="filter-item">
 
                 <label>Search Product</label>
@@ -407,9 +142,6 @@
                        value="<?= esc($filters['search'] ?? '') ?>">
 
             </div>
-
-
-            <!-- Client Filter -->
 
             <div class="filter-item">
 
@@ -434,9 +166,6 @@
 
             </div>
 
-
-            <!-- Category Filter -->
-
             <div class="filter-item">
 
                 <label>Product Type</label>
@@ -460,9 +189,6 @@
 
             </div>
 
-
-            <!-- Status Filter -->
-
             <div class="filter-item">
 
                 <label>Status</label>
@@ -484,9 +210,6 @@
                 </select>
 
             </div>
-
-
-            <!-- Buttons -->
 
             <div class="filter-buttons">
 
@@ -567,11 +290,11 @@
 
                             <td class="action">
 
-                                <a href="#editProduct<?= $product['id'] ?>" class="edit">
+                                <button type="button" class="edit"onclick="openModal('editProduct<?= $product['id'] ?>')">
                                     Edit
-                                </a>
+                                </button>
 
-                                <a href="<?= base_url('Products/Delete?id=' . $product['id']) ?>"
+                                <a href="<?= base_url('Products/Delete/' . $product['id']) ?>"
                                    class="delete">
                                     Delete
                                 </a>
@@ -595,10 +318,12 @@
             </tbody>
 
         </table>
+       
 
     </div>
 
 </div>
+
 
 
 <!-- Edit Product Modals -->
@@ -611,7 +336,9 @@
 
             <div class="modal-content">
 
-                <a href="<?= base_url('Products') ?>" class="close">
+                <a href="javascript:void(0)"
+                   class="close"
+                   onclick="closeModal('editProduct<?= $product['id'] ?>')">
                     &times;
                 </a>
 
@@ -627,18 +354,15 @@
                     <input type="text" name="name"
                            value="<?= esc($product['name']) ?>" required>
 
-
                     <label>Price</label>
 
                     <input type="number" name="price"
                            value="<?= esc($product['price']) ?>" required>
 
-
                     <label>Stock</label>
 
                     <input type="number" name="stock"
                            value="<?= esc($product['stock']) ?>" required>
-
 
                     <label>Client</label>
 
@@ -657,7 +381,6 @@
 
                     </select>
 
-
                     <label>Product Type</label>
 
                     <select name="category">
@@ -675,7 +398,6 @@
 
                     </select>
 
-
                     <label>Status</label>
 
                     <select name="status">
@@ -692,7 +414,6 @@
 
                     </select>
 
-
                     <button type="submit">Update Product</button>
 
                 </form>
@@ -706,5 +427,6 @@
 <?php endif; ?>
 
 <script src="<?= base_url('assets/js/script.js') ?>"></script>
+
 </body>
 </html>

@@ -14,37 +14,39 @@ use CodeIgniter\Model;
         'category',
         'is_deleted'
     ];
-    public function countproduct(){
+    public function countProduct(){
         $count=$this->where('is_deleted',0)->countAllResults();
         return $count;
     }
 
 
-    public function ListProduct($filters)
+    public function listProduct($filters)
 {
-    $builder = $this->select('id,name, stock, user_id, price, category, file_name, status, is_deleted')
-                    ->where('is_deleted', 0);
+     $this->select('id,name, stock, user_id, price, category, file_name, status, is_deleted')->where('is_deleted', 0);
 
     if (!empty($filters['client']??'')) {
-        $builder->where('user_id', $filters['client']);
+        $this->where('user_id', $filters['client']);
     }
     if (!empty($filters['search']??'')) {
-        $builder->like('name', $filters['search']);
+        $this->like('name', $filters['search']);
     }
     if (!empty($filters['category']??'')) {
-        $builder->where('category', $filters['category']);
+        $this->where('category', $filters['category']);
     }
 
     if (($filters['status']??'') !== '') {
-        $builder->where('status', $filters['status']);
+        $this->where('status', $filters['status']);
     }
      if (!empty($filters['id']??'')) {
-        $builder->where('id', $filters['id']);
+        $this->where('id', $filters['id']);
     }
 
-    $builder->orderBy('user_id', 'ASC');
+    $this->orderBy('user_id', 'ASC');
 
-    return $builder->findAll();
+    return $this->findAll();
+
+    // print_r($builder);
+    // exit;
 }
 
 

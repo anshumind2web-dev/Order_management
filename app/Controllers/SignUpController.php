@@ -17,7 +17,7 @@ class SignUpController extends BaseController{
     }
 
 
-    public Function Submit(){
+    public Function submit(){
 
     // print_r($_POST);
         $firstName=htmlspecialchars( $this->request->getPost('firstName'));

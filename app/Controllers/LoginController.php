@@ -4,15 +4,15 @@ use App\Controllers\BaseController;
 use App\Models\AccountDetailsModel;
 
 class LoginController extends BaseController{
-    public function Form(){
+    public function form(){
         if (session()->has('user_id')) {
-        return redirect()->to('/Dashboard');
+        return redirect()->to('/dashboard');
     }
         return view('LoginView');
     }
 
 
-    public function Login(){
+    public function login(){
     // $rules = [
     //     'firstName'   => 'required|max_length[128]',
     //     'lastName'    => 'required|max_length[128]',
@@ -37,7 +37,7 @@ class LoginController extends BaseController{
          
         ]);
         //   print_r(session()->get());
-        return redirect('Dashboard');
+        return redirect('dashboard');
     }else 
     return view('LoginView',['errors'=>'Invalid Credentials']);
     }

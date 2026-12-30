@@ -6,139 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OrderFlow | Order Management System</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+   
 
-        body {
-            font-family: Verdana, sans-serif;
-            background-color: #f5f6fa;
-            color: #333;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Header */
-        header {
-            background-color: #1e3a5f;
-            padding: 20px 40px;
-        }
-
-        .logo {
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        /* Main Section */
-        .main-section {
-            text-align: center;
-            padding: 55px 20px;
-            background-color: #e8eef5;
-        }
-
-        .main-section h1 {
-            font-size: 32px;
-            color: #1e3a5f;
-            margin-bottom: 15px;
-        }
-
-        .main-section p {
-            font-size: 16px;
-            color: #555;
-            margin-bottom: 25px;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .btn {
-            padding: 11px 30px;
-            text-decoration: none;
-            background-color: #1e3a5f;
-            color: white;
-            border-radius: 4px;
-            font-size: 15px;
-        }
-
-        /* Features */
-        .features {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 45px 30px;
-            flex: 1;
-        }
-
-        .features h2 {
-            color: #1e3a5f;
-            font-size: 26px;
-            margin-bottom: 25px;
-            text-align: center;
-        }
-
-        .feature-list {
-            list-style: none;
-        }
-
-        .feature-list li {
-            background-color: white;
-            border: 1px solid #ddd;
-            padding: 20px 25px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-            line-height: 1.7;
-        }
-
-        .feature-list h3 {
-            color: #1e3a5f;
-            font-size: 18px;
-            margin-bottom: 7px;
-        }
-
-        .feature-list p {
-            color: #555;
-            font-size: 14px;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #1e3a5f;
-            color: white;
-            text-align: center;
-            padding: 18px;
-            margin-top: auto;
-        }
-
-        /* Responsive */
-        @media (max-width: 500px) {
-            .main-section h1 {
-                font-size: 25px;
-            }
-
-            .buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 150px;
-                text-align: center;
-            }
-
-            .features {
-                padding: 30px 15px;
-            }
-        }
-
-    </style>
+   <link rel="stylesheet" href=<?= base_url('assets/css/style.css')?>>
 </head>
 
 <body>
@@ -160,7 +30,7 @@
 
         <div class="buttons">
             <a href="<?= 'Login' ?>" class="btn">Login</a>
-            <a href="<?= 'SignUp' ?>" class="btn">Sign Up</a>
+            <a href="<?= 'signUp' ?>" class="btn">Sign Up</a>
         </div>
 
     </section>

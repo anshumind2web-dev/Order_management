@@ -8,7 +8,7 @@ use App\Controllers\BaseController;
 class DashboardController extends BaseController{
     
 
-public function Dashboard(){
+public function dashboard(){
     $session=session();
     if (!$session->has('user_id')) {
         return redirect()->to('/Login');
@@ -18,12 +18,12 @@ public function Dashboard(){
     $user_type=$session->get('user_type');
     $is_deleted=$session->get('is_deleted');
     $accModel= new AccountDetailsModel();
-    $result=$accModel->DashboardData($user_id);
+    $result=$accModel->dashboardData($user_id);
     $productModel= new ProductModel();
     $Allcount= $productModel->countProduct();
     $orderModel= new OrdersModel();
-    $orderCount= $orderModel->CountOrders();
-    $rankList= $orderModel->RankingList();
+    $orderCount= $orderModel->countOrders();
+    $rankList= $orderModel->rankingList();
 //    print_r($rankList);
 //    exit;
     // print($count);

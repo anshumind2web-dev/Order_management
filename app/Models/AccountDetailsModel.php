@@ -42,12 +42,12 @@ class AccountDetailsModel extends Model{
 // ORDER BY o.total_price DESC
 // LIMIT 5;
         
-    public function DisplayList(){
+    public function displayList(){
         $sql=$this->select()->get()->getResultArray();
         return $sql;
     }
 
-    public function InsertData($arr){
+    public function insertData($arr){
      
         $sql=$this->insert($arr);
     }
@@ -61,13 +61,13 @@ class AccountDetailsModel extends Model{
         }
         }
     }
-    public function DashboardData($user_id){
+    public function dashboardData($user_id){
         $sql=$this->select()->where('id',$user_id)->get()->getRowArray();
         return $sql;
         // print_r($sql);
         // exit;
     }
-    public function ClientName(){
+    public function clientName(){
         $data=$this->get()->getResultArray();
         // print_r($data);
         // exit;

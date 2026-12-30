@@ -11,22 +11,25 @@ class ProductController extends BaseController{
         'search'    => $this->request->getGet('search') ?? '',
         'client'    => $this->request->getGet('client') ?? '',
         'category'  => $this->request->getGet('category') ?? '',
-        'status'    => $this->request->getGet('status') ?? ''
+        'status'    => $this->request->getGet('status') ?? '',
+        'page'      =>$this->request->getGet('page')??1,
     ];
+    $limit=10;
         $accountDetailObj= new AccountDetailsModel();
-        $data=$accountDetailObj->ClientName();
+        $data=$accountDetailObj->clientName();
         // print_r($data);
         // exit();
         $productObj=new productModel;
         $categoryList= $productObj->getCategories();
         // print_r($categoryList);
         // exit;
-        $list= $productObj->ListProduct($filters);
+        $list= $productObj->listProduct($filters);
+       
         return view('ProductListView',['products'=>$list,'clientList'=>$data, 'openModel'=>false,'categoryList'=>$categoryList,'filters'=> $filters]);
     }
     
     
-    public function Add()
+    public function add()
 {
     $rules = [
         'name'    => 'required|max_length[128]',
@@ -51,8 +54,8 @@ class ProductController extends BaseController{
     return view('ProductListView', [
         'data'       => $this->request->getPost(),
         'errors'     => $this->validator->getErrors(),
-        'products'   => $productObj->ListProduct($filters),
-        'clientList' => $accountDetailObj->ClientName(),
+        'products'   => $productObj->listProduct($filters),
+        'clientList' => $accountDetailObj->clientName(),
         'categoryList' => $productObj->getCategories(),
         'filters'    => $filters,
         'openModal'  => true
@@ -72,7 +75,7 @@ class ProductController extends BaseController{
 
     return redirect()->to(base_url('Products'));
 }
-public function Delete($id)
+public function delete($id)
 {
     
     $productObj = new ProductModel();
@@ -80,15 +83,19 @@ public function Delete($id)
 
     return redirect()->to(base_url('Products'));
 }
-
-public function Edit($id)
+//unnecessary function 
+public function edit($id)
 {
     $productObj = new ProductModel();
 
-    $product = $productObj->ListProduct(['id' => $id]);
+    $product = $productObj->listProduct(['id' => $id]);
 
     // print_r($product);
     // exit;
     return $product;
+}
+public function ProductUpdtate()
+{
+
 }
 }

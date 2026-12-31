@@ -247,11 +247,24 @@ nav a.active {
     background: #e8eef5;
     color: #1e3a5f;
 }
-
 .table-wrapper {
     overflow-x: auto;
+    min-height: 550px;
 }
 
+.table-section .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.table-section h4 {
+    text-align: center;
+    font-size: 13px;
+    font-weight: normal;
+}
 .table-section table {
     width: 100%;
     border-collapse: collapse;
@@ -332,6 +345,36 @@ nav a.active {
     color: white;
 }
 
+/*==========================================
+Product List Pagination*/
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.pagination a {
+    text-decoration: none;
+    color: #1e3a5f;
+    border: 1px solid #d1d9e2;
+    background-color: white;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.pagination a:hover {
+    background-color: #e8eef5;
+}
+
+.pagination a.active {
+    background-color: #1e3a5f;
+    color: white;
+    border-color: #1e3a5f;
+}
 
 /* =========================================
    5. PRODUCT ADD / EDIT MODAL

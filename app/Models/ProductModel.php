@@ -27,9 +27,11 @@ use CodeIgniter\Model;
     if (!empty($filters['client']??'')) {
         $this->where('user_id', $filters['client']);
     }
+
     if (!empty($filters['search']??'')) {
         $this->like('name', $filters['search']);
     }
+
     if (!empty($filters['category']??'')) {
         $this->where('category', $filters['category']);
     }
@@ -37,8 +39,17 @@ use CodeIgniter\Model;
     if (($filters['status']??'') !== '') {
         $this->where('status', $filters['status']);
     }
+
      if (!empty($filters['id']??'')) {
         $this->where('id', $filters['id']);
+    }
+
+    if(empty($filters['limit']) || $filters['limit'] == '') {
+        $this->limit(10);
+    }
+
+    if (isset($filters['offset'])) {
+        $this->limit($filters['limit'], $filters['offset']);
     }
 
     $this->orderBy('user_id', 'ASC');
@@ -64,6 +75,39 @@ use CodeIgniter\Model;
     public function productDelete($id){
         return $this->update($id, ['is_deleted' => 1]);        
     }
-    
+    public function countFilteredProduct($filters)
+{
+    $builder = $this->where('is_deleted', 0);
+
+    if (!empty($filters['search'])) {
+        $builder->like('name', $filters['search']);
+    }
+
+    if (!empty($filters['client'])) {
+        $builder->where('user_id', $filters['client']);
+    }
+
+    if (!empty($filters['category'])) {
+        $builder->where('category', $filters['category']);
+    }
+
+    if (isset($filters['status']) && $filters['status'] !== '') {
+        $builder->where('status', $filters['status']);
+    }
+
+    return $builder->countAllResults();
+}
+    public function insertProduct($data){
+
+        if(!empty($data)){
+            $this->insert($data);
+        }
+
+    }
+
+    public function updateProduct( $id,$data)
+    {
+            return $this->update($id,$data);
+    }
     
  }

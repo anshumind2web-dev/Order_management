@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Products</title>
-    <link rel="stylesheet" href=<?=base_url('/assets/css/style.css')?>>
+    <link rel="stylesheet" href=<?=base_url('/assets/Css/style.css')?>>
   
 </head>
 
@@ -241,6 +241,7 @@
             <thead>
 
                 <tr>
+                    <th>No.</th>
                     <th>IMAGE</th>
                     <th>PRODUCT NAME</th>
                     <th>CLIENT</th>
@@ -259,7 +260,9 @@
                     <?php foreach ($products as $product): ?>
 
                         <tr>
-
+                            <td>
+                                <?= ++$filters['offset'] ?>
+                            </td>
                             <td>
                                 <div style="font-weight:bold; text-align:center;">
                                     <?= esc($product['file_name']) ?>
@@ -318,10 +321,42 @@
             </tbody>
 
         </table>
-       
-
     </div>
+<div class="pagination">
+        <?php
+            $currentPage = $pagination['page'];
+            $totalPage = $pagination['totalPage'];
+            ?>
 
+            <?php if ($currentPage > 1): ?>
+                    <a href="<?= base_url('Products') ?>?search=<?= $_GET['search'] ?? '' ?>&client=<?= $_GET['client'] ?? '' ?>&category=<?= $_GET['category']??''?>&status=<?=$_GET['status']??''?>&page=<?= $currentPage - 1 ?>">
+                        Previous
+                    </a>
+                <?php endif; ?>
+
+
+                <?php for (
+                    $i = max(1, $currentPage - 1);
+                    $i <= min($totalPage, $currentPage + 1);
+                    $i++
+                ): ?>
+
+                    <a href="<?= base_url('Products') ?>?search=<?= $_GET['search'] ?? '' ?>&client=<?= $_GET['client'] ?? '' ?>&category=<?= $_GET['category']??''?>&status=<?=$_GET['status']??''?>&page=<?= $i ?>"
+                    class="<?= ($currentPage == $i) ? 'active' : '' ?>">
+                        <?= $i ?>
+                    </a>
+
+                <?php endfor; ?>
+
+
+                <?php if ($currentPage < $totalPage): ?>
+                    <a href="<?= base_url('Products') ?>?search=<?= $_GET['search'] ?? '' ?>&client=<?= $_GET['client'] ?? '' ?>&category=<?= $_GET['category']??''?>&status=<?=$_GET['status']??''?>&page=<?= $currentPage + 1 ?>">
+                        Next
+                    </a>
+                <?php endif; ?>
+</div>
+    </div>
+<h4>Showing page <?= $currentPage?> of <?= $totalPage ?></h4>
 </div>
 
 
@@ -336,15 +371,16 @@
 
             <div class="modal-content">
 
-                <a href="javascript:void(0)"
-                   class="close"
-                   onclick="closeModal('editProduct<?= $product['id'] ?>')">
-                    &times;
-                </a>
+                <button type="button"
+                class="close"
+                onclick="closeModal('editProduct<?= $product['id'] ?>')">
+                &times;
+                </button>
 
                 <h2>Edit Product</h2>
 
                 <form action="<?= base_url('Products/Update') ?>" method="POST">
+                    <input type="hidden" name="page" value="<?= esc($pagination['page']) ?>">
 
                     <input type="hidden" name="id"
                            value="<?= $product['id'] ?>">
@@ -352,17 +388,17 @@
                     <label>Product Name</label>
 
                     <input type="text" name="name"
-                           value="<?= esc($product['name']) ?>" required>
+                           value="<?= esc($product['name']) ?>" >
 
                     <label>Price</label>
 
                     <input type="number" name="price"
-                           value="<?= esc($product['price']) ?>" required>
+                           value="<?= esc($product['price']) ?>" >
 
                     <label>Stock</label>
 
                     <input type="number" name="stock"
-                           value="<?= esc($product['stock']) ?>" required>
+                           value="<?= esc($product['stock']) ?>" >
 
                     <label>Client</label>
 
@@ -426,7 +462,12 @@
 
 <?php endif; ?>
 
-<script src="<?= base_url('assets/js/script.js') ?>"></script>
+<script src="<?= base_url('assets/Js/script.js') ?>"></script>
+<?php if (!empty($openModal)): ?>
+    <script>
+        openModal('addProduct');
+    </script>
+<?php endif; ?>
 
 </body>
 </html>

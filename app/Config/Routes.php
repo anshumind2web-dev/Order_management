@@ -16,4 +16,4 @@ $routes->get('ListStores','ListStoresControllers::show');
 $routes->get('Products','ProductController::show');
 $routes->post('Products/Add','ProductController::add');
 $routes->get('Products/Delete/(:num)','ProductController::delete/$1'); 
-$routes->get('Products/Edit/(:num)','ProductController::edit/$1'); 
+$routes->post('Products/Update/','ProductController::ProductUpdate/'); 

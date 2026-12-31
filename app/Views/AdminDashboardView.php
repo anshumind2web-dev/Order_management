@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OrderFlow - Dashboard</title>
 
-    <link rel="stylesheet" href=<?= base_url('assets/css/style.css')?>>
+    <link rel="stylesheet" href=<?= base_url('assets/Css/style.css')?>>
 </head>
 
 <body>

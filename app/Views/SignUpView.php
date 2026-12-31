@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OrderFlow | Sign Up</title>
 
-<link rel="stylesheet" href=<?= base_url('assets/css/style.css')?>>
+<link rel="stylesheet" href=<?= base_url('assets/Css/style.css')?>>
 </head>
 
 <body>
@@ -83,7 +83,7 @@
             <?= esc($errors['phoneNumber'] ?? '') ?>
         </span>
 
-        <!-- ================= ADDRESS ROW (all 6 in one line) ================= -->
+        <!-- Address Fields -->
         <div class="address-row">
             <div class="field">
                 <label for="houseNumber">House Number</label>
@@ -153,7 +153,6 @@
                 </span>
             </div>
         </div>
-        <!-- =================================================================== -->
 
         <!-- Password + Confirm Password in one row -->
         <div class="two-col">

@@ -1,4 +1,4 @@
-<link rel="stylesheet" href=<?= base_url('assets/css/style.css')?>>
+<link rel="stylesheet" href=<?= base_url('assets/Css/style.css')?>>
 <header>
     <h2>OrderFlow </h2>
 
